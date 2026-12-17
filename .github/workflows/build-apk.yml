@@ -29,12 +29,6 @@ jobs:
             cmake libffi-dev libssl-dev \
             build-essential ccache
 
-      - name: Pre-install Android build-tools and accept licenses
-        run: |
-            SDK=~/.buildozer/android/platform/android-sdk
-            yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK --licenses
-            yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;34.0.0"
-
       - name: Install Buildozer and Cython
         run: |
           python -m pip install --upgrade pip
