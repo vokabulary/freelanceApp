@@ -1,0 +1,375 @@
+#:import dp kivy.metrics.dp
+#:import NoTransition kivy.uix.screenmanager.NoTransition
+
+<Heading@Label>:
+    font_size: '20sp'
+    bold: True
+    size_hint_y: None
+    height: dp(44)
+
+<Field@TextInput>:
+    multiline: False
+    write_tab: False
+    size_hint_y: None
+    height: dp(44)
+
+<Btn@Button>:
+    size_hint_y: None
+    height: dp(46)
+
+<WrapLabel@Label>:
+    text_size: self.width, None
+    halign: 'left'
+    valign: 'top'
+    size_hint_y: None
+    height: self.texture_size[1] + dp(6)
+
+<NavBar@BoxLayout>:
+    size_hint_y: None
+    height: dp(50)
+    Button:
+        text: 'Задания'
+        on_release: app.go('tasks')
+    Button:
+        text: 'Мои отклики'
+        on_release: app.go('responses')
+    Button:
+        text: 'Профиль'
+        on_release: app.go('profile')
+
+<TaskCard>:
+    orientation: 'vertical'
+    size_hint_y: None
+    height: dp(150)
+    padding: dp(10)
+    spacing: dp(2)
+    canvas.before:
+        Color:
+            rgba: (0.88, 0.92, 0.97, 1) if self.state == 'down' else (0.95, 0.96, 0.98, 1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(8)]
+    WrapLabel:
+        text: root.title
+        bold: True
+        color: 0.1, 0.1, 0.1, 1
+    WrapLabel:
+        text: root.meta
+        color: 0.3, 0.3, 0.3, 1
+        font_size: '13sp'
+    WrapLabel:
+        text: root.price
+        color: 0.1, 0.35, 0.2, 1
+        bold: True
+    WrapLabel:
+        text: root.customer
+        color: 0.3, 0.3, 0.3, 1
+        font_size: '13sp'
+
+ScreenManager:
+    transition: NoTransition()
+    LoginScreen:
+    RegisterScreen:
+    TasksScreen:
+    DetailScreen:
+    ResponsesScreen:
+    ProfileScreen:
+    EditScreen:
+    ReviewScreen:
+
+<LoginScreen>:
+    name: 'login'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(24)
+        spacing: dp(10)
+        Widget:
+        Heading:
+            text: 'Приложение для фрилансеров'
+        Label:
+            text: 'Вход в личный кабинет'
+            size_hint_y: None
+            height: dp(30)
+        Field:
+            id: email
+            hint_text: 'E-mail'
+            input_type: 'mail'
+        Field:
+            id: password
+            hint_text: 'Пароль'
+            password: True
+            on_text_validate: root.do_login()
+        Btn:
+            text: 'Войти'
+            on_release: root.do_login()
+        Btn:
+            text: 'Регистрация'
+            on_release: app.go('register')
+        Widget:
+
+<RegisterScreen>:
+    name: 'register'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(24)
+        spacing: dp(10)
+        Widget:
+        Heading:
+            text: 'Регистрация'
+        Field:
+            id: name
+            hint_text: 'ФИО'
+        Field:
+            id: email
+            hint_text: 'E-mail'
+        Field:
+            id: password
+            hint_text: 'Пароль (не менее 6 символов)'
+            password: True
+        Field:
+            id: confirm
+            hint_text: 'Подтверждение пароля'
+            password: True
+        Btn:
+            text: 'Зарегистрироваться'
+            on_release: root.do_register()
+        Btn:
+            text: 'Назад'
+            on_release: app.go('login')
+        Widget:
+
+<TasksScreen>:
+    name: 'tasks'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(8)
+        spacing: dp(6)
+        Heading:
+            text: 'Задания'
+        BoxLayout:
+            size_hint_y: None
+            height: dp(44)
+            spacing: dp(6)
+            Spinner:
+                id: cat
+                text: 'Все категории'
+                on_text: root.refresh()
+            Spinner:
+                id: typ
+                text: 'Любой вид'
+                values: ['Любой вид', 'Одноразовое', 'Долгосрочное']
+                on_text: root.refresh()
+        BoxLayout:
+            size_hint_y: None
+            height: dp(44)
+            spacing: dp(6)
+            Field:
+                id: q
+                hint_text: 'Поиск по названию'
+                on_text_validate: root.refresh()
+            Button:
+                text: 'Найти'
+                size_hint_x: None
+                width: dp(90)
+                on_release: root.refresh()
+        Label:
+            id: count
+            size_hint_y: None
+            height: dp(22)
+            font_size: '13sp'
+        ScrollView:
+            do_scroll_x: False
+            GridLayout:
+                id: list
+                cols: 1
+                spacing: dp(8)
+                size_hint_y: None
+                height: self.minimum_height
+        NavBar:
+
+<DetailScreen>:
+    name: 'detail'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(10)
+        spacing: dp(6)
+        ScrollView:
+            do_scroll_x: False
+            GridLayout:
+                cols: 1
+                spacing: dp(6)
+                size_hint_y: None
+                height: self.minimum_height
+                WrapLabel:
+                    id: title
+                    font_size: '19sp'
+                    bold: True
+                WrapLabel:
+                    id: meta
+                    color: 0.7, 0.7, 0.7, 1
+                WrapLabel:
+                    id: price
+                    bold: True
+                    color: 0.5, 0.9, 0.6, 1
+                WrapLabel:
+                    id: descr
+                WrapLabel:
+                    id: customer
+                WrapLabel:
+                    id: ratings
+                WrapLabel:
+                    id: comments
+        BoxLayout:
+            size_hint_y: None
+            height: dp(46)
+            spacing: dp(6)
+            Button:
+                text: 'Откликнуться'
+                on_release: app.respond()
+            Button:
+                text: 'Оценить'
+                on_release: app.open_review()
+            Button:
+                text: 'Назад'
+                on_release: app.go('tasks')
+
+<ResponsesScreen>:
+    name: 'responses'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(8)
+        spacing: dp(6)
+        Heading:
+            text: 'Мои отклики'
+        ScrollView:
+            do_scroll_x: False
+            GridLayout:
+                id: list
+                cols: 1
+                spacing: dp(8)
+                size_hint_y: None
+                height: self.minimum_height
+        NavBar:
+
+<ProfileScreen>:
+    name: 'profile'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(10)
+        spacing: dp(6)
+        Heading:
+            text: 'Личный кабинет'
+        Image:
+            id: photo
+            size_hint_y: None
+            height: dp(120)
+        ScrollView:
+            do_scroll_x: False
+            GridLayout:
+                cols: 1
+                spacing: dp(4)
+                size_hint_y: None
+                height: self.minimum_height
+                WrapLabel:
+                    id: info
+                WrapLabel:
+                    id: stats
+                    bold: True
+                    color: 0.5, 0.9, 0.6, 1
+        BoxLayout:
+            size_hint_y: None
+            height: dp(46)
+            spacing: dp(6)
+            Button:
+                text: 'Редактировать'
+                on_release: app.go('edit')
+            Button:
+                text: 'Выйти'
+                on_release: app.logout()
+        NavBar:
+
+<EditScreen>:
+    name: 'edit'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(16)
+        spacing: dp(8)
+        Heading:
+            text: 'Редактирование профиля'
+        Field:
+            id: name
+            hint_text: 'ФИО'
+        TextInput:
+            id: resume
+            hint_text: 'Краткое резюме (до 500 символов)'
+        Field:
+            id: phone
+            hint_text: 'Телефон: 89XXXXXXXXX'
+            input_filter: 'int'
+        Field:
+            id: messenger
+            hint_text: 'Мессенджер, например Telegram: @name'
+        Label:
+            id: photo_path
+            size_hint_y: None
+            height: dp(22)
+            font_size: '12sp'
+        BoxLayout:
+            size_hint_y: None
+            height: dp(46)
+            spacing: dp(6)
+            Button:
+                text: 'Выбрать фото'
+                on_release: root.choose_photo()
+            Button:
+                text: 'Сохранить'
+                on_release: root.save()
+            Button:
+                text: 'Отмена'
+                on_release: app.go('profile')
+
+<ReviewScreen>:
+    name: 'review'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(16)
+        spacing: dp(8)
+        Heading:
+            text: 'Отзыв о задании и заказчике'
+        WrapLabel:
+            id: task
+            bold: True
+        Label:
+            text: 'Оценка задания (от 1 до 5)'
+            size_hint_y: None
+            height: dp(24)
+        Spinner:
+            id: tr
+            text: 'Выберите'
+            values: ['1', '2', '3', '4', '5']
+            size_hint_y: None
+            height: dp(44)
+        Label:
+            text: 'Оценка заказчика (от 1 до 5)'
+            size_hint_y: None
+            height: dp(24)
+        Spinner:
+            id: cr
+            text: 'Выберите'
+            values: ['1', '2', '3', '4', '5']
+            size_hint_y: None
+            height: dp(44)
+        TextInput:
+            id: comment
+            hint_text: 'Комментарий о заказчике'
+        BoxLayout:
+            size_hint_y: None
+            height: dp(46)
+            spacing: dp(6)
+            Button:
+                text: 'Отправить отзыв'
+                on_release: root.submit()
+            Button:
+                text: 'Отмена'
+                on_release: app.go('detail')
